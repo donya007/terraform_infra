@@ -1,0 +1,9 @@
+variable "snets" {}
+
+resource "azurerm_subnet" "snet" {
+  for_each = var.snets
+  name = each.value.nic_subnet
+  virtual_network_name = each.value.vnet_name
+  resource_group_name = each.value.rg_name
+  address_prefixes = each.value.address_prefixes
+}
